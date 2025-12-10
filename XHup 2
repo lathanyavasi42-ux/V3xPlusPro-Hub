@@ -1,0 +1,142 @@
+
+
+local RealKey = "Elstrldo_oepasa1233122133c_d"
+local KeyLink = "https://your-key-link.com"
+local SaveKey = true
+local FileName = "PlusProKey.txt"
+
+local function LoadSavedKey()
+    if SaveKey and isfile(FileName) then
+        return readfile(FileName)
+    end
+end
+
+local function SaveKeyToFile(key)
+    if SaveKey then
+        writefile(FileName, key)
+    end
+end
+
+--// GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 360, 0, 220)
+frame.Position = UDim2.new(0.5, -180, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.ClipsDescendants = true
+frame.BackgroundTransparency = 0.05
+
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0, 12)
+
+-- Glow
+local glow = Instance.new("ImageLabel", frame)
+glow.Size = UDim2.new(1, 60, 1, 60)
+glow.Position = UDim2.new(0, -30, 0, -30)
+glow.BackgroundTransparency = 1
+glow.Image = "rbxassetid://4998967117"
+glow.ImageColor3 = Color3.fromRGB(0, 170, 255)
+glow.ImageTransparency = 0.65
+glow.ZIndex = 0
+
+-- Header
+local header = Instance.new("TextLabel", frame)
+header.Size = UDim2.new(1, -40, 0, 40)
+header.Position = UDim2.new(0, 10, 0, 0)
+header.Text = "🔐 Key System"
+header.TextColor3 = Color3.fromRGB(255,255,255)
+header.BackgroundTransparency = 1
+header.TextScaled = true
+header.Font = Enum.Font.GothamBold
+
+-- X button
+local close = Instance.new("TextButton", frame)
+close.Size = UDim2.new(0, 35, 0, 35)
+close.Position = UDim2.new(1, -40, 0, 5)
+close.Text = "×"
+close.BackgroundTransparency = 1
+close.TextScaled = true
+close.Font = Enum.Font.GothamBold
+close.TextColor3 = Color3.fromRGB(255,60,60)
+
+close.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
+
+-- Input box
+local box = Instance.new("TextBox", frame)
+box.Size = UDim2.new(1, -40, 0, 45)
+box.Position = UDim2.new(0, 20, 0, 60)
+box.PlaceholderText = "Enter your key..."
+box.Font = Enum.Font.Gotham
+box.TextSize = 18
+box.TextColor3 = Color3.new(1,1,1)
+box.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+box.BorderSizePixel = 0
+
+local corner2 = Instance.new("UICorner", box)
+corner2.CornerRadius = UDim.new(0, 8)
+
+-- Status
+local status = Instance.new("TextLabel", frame)
+status.Size = UDim2.new(1, -40, 0, 30)
+status.Position = UDim2.new(0, 20, 0, 110)
+status.BackgroundTransparency = 1
+status.TextColor3 = Color3.new(1,1,1)
+status.TextScaled = true
+status.Font = Enum.Font.GothamSemibold
+status.Text = ""
+
+-- Buttons
+local getkey = Instance.new("TextButton", frame)
+getkey.Size = UDim2.new(0, 150, 0, 40)
+getkey.Position = UDim2.new(0, 20, 0, 160)
+getkey.Text = "Get Key"
+getkey.Font = Enum.Font.GothamBold
+getkey.TextScaled = true
+getkey.TextColor3 = Color3.new(1,1,1)
+getkey.BackgroundColor3 = Color3.fromRGB(0,140,255)
+getkey.BorderSizePixel = 0
+Instance.new("UICorner", getkey).CornerRadius = UDim.new(0, 8)
+
+local submit = Instance.new("TextButton", frame)
+submit.Size = UDim2.new(0, 150, 0, 40)
+submit.Position = UDim2.new(1, -170, 0, 160)
+submit.Text = "Submit"
+submit.Font = Enum.Font.GothamBold
+submit.TextScaled = true
+submit.TextColor3 = Color3.new(1,1,1)
+submit.BackgroundColor3 = Color3.fromRGB(0,255,120)
+submit.BorderSizePixel = 0
+Instance.new("UICorner", submit).CornerRadius = UDim.new(0, 8)
+
+-- Actions
+getkey.MouseButton1Click:Connect(function()
+	setclipboard(KeyLink)
+	status.Text = "Copied Key Link!"
+end)
+
+local function CheckKey(k)
+	return k == RealKey
+end
+
+local saved = LoadSavedKey()
+if saved and CheckKey(saved) then
+	gui:Destroy()
+	loadstring(game:HttpGet("w"))()
+end
+
+submit.MouseButton1Click:Connect(function()
+	if CheckKey(box.Text) then
+		status.Text = "✔ Correct Key!"
+		SaveKeyToFile(box.Text)
+		wait(.7)
+		gui:Destroy()
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/lathanyavasi42-ux/V2xPlusPro-Hub/a7f2da2ddda2863a6ba81ab702eb6c95c029b51b/V2"))()
+	else
+		status.Text = "✖ Invalid Key!"
+	end
+end)
